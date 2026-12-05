@@ -316,7 +316,7 @@ function listIng() {
   for (const r of R) {
     const s = r.ing.toLowerCase();
     const hit = sel.filter(i => has(ING[i], s));
-    if (hit.length) scored.push({ r, hit, k: hit.length * 10 + (fitsMeal(r) ? 2 : 0) + Math.random() });
+    if (hit.length) scored.push({ r, hit, k: hit.length * 10 + (fitsMeal(r) ? 2 : 0) - (r.meal === "Side" || r.meal === "Sweet" ? 6 : 0) + Math.random() });
   }
   scored.sort((a, b) => b.k - a.k);
   scored.forEach(x => x.r._hit = x.hit);
